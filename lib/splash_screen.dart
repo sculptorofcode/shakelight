@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'main.dart';
+import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -38,7 +38,7 @@ class _SplashScreenState extends State<SplashScreen>
     Timer(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const MyApp()),
+          MaterialPageRoute(builder: (_) => const HomeScreen()),
         );
       }
     });
@@ -74,7 +74,7 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // App Icon with animation
+                  // App Icon from assets
                   Container(
                     width: 120,
                     height: 120,
@@ -87,19 +87,10 @@ class _SplashScreenState extends State<SplashScreen>
                           offset: const Offset(0, 10),
                         ),
                       ],
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.white,
-                          Colors.blue.shade100,
-                        ],
-                      ),
                     ),
-                    child: const Center(
-                      child: Icon(
-                        Icons.flashlight_on,
-                        size: 60,
-                        color: Color(0xFF0066FF),
-                      ),
+                    child: Image.asset(
+                      'assets/splash/splash.png',
+                      fit: BoxFit.contain,
                     ),
                   ),
                   const SizedBox(height: 30),

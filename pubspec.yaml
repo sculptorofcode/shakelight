@@ -18,6 +18,8 @@ dependencies:
   sensors_plus: ^7.0.0
   torch_light: ^1.1.0
   flutter_native_splash: ^2.3.0
+  wakelock_plus: ^1.4.0
+  shared_preferences: ^2.5.4
 
 dev_dependencies:
   flutter_test:
