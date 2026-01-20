@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: "#1A1A2E"
+  background_image: null
+  
+  android: true
+  ios: false
+  web: false
+  
+  image: assets/splash/splash.png
+  
+  color_dark: "#0D47A1"
+  
+  fullscreen: true

@@ -1,0 +1,32 @@
+name: shakelight
+description: "ShakeLight - Control your device torch with a shake! Innovative gesture-based flashlight control for your smartphone. Enable shake detection and toggle your torch with a simple shake motion."
+publish_to: 'https://pub.dev'
+version: 1.0.0+1
+
+homepage: https://github.com/sculptorofcode/shakelight
+repository: https://github.com/sculptorofcode/shakelight
+issue_tracker: https://github.com/sculptorofcode/shakelight/issues
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  sensors_plus: ^7.0.0
+  torch_light: ^1.1.0
+  flutter_native_splash: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/splash/
