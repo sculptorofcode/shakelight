@@ -17,9 +17,7 @@ class SensitivitySlider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -72,10 +70,7 @@ class SensitivitySlider extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               "Lower = More sensitive (easier to trigger)\nHigher = Less sensitive (harder to trigger)",
-              style: TextStyle(
-                fontSize: 11,
-                color: Colors.grey[600],
-              ),
+              style: TextStyle(fontSize: 11, color: Colors.grey[600]),
             ),
           ],
         ),

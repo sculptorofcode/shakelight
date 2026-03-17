@@ -8,7 +8,7 @@ typedef ShakeCallback = void Function(ShakeEvent event);
 
 /// Production-grade shake detector that distinguishes intentional shakes
 /// from accidental movements (walking, pocket vibration, minor device motion).
-/// 
+///
 /// **How it works:**
 /// 1. Monitors accelerometer data for high g-force events
 /// 2. Counts consecutive shakes within a time window (shakeWindowMs)
@@ -16,7 +16,7 @@ typedef ShakeCallback = void Function(ShakeEvent event);
 /// 4. Implements cooldown period to prevent rapid re-triggering
 /// 5. Auto-resets shake count if time window expires
 /// 6. Logs shake events with detailed information
-/// 
+///
 /// **Configuration:**
 /// - threshold: G-force threshold (1.5-1.8 recommended for intentional shakes)
 /// - minShakeCount: Minimum consecutive shakes required (default: 2)
@@ -25,16 +25,16 @@ typedef ShakeCallback = void Function(ShakeEvent event);
 class ShakeDetector {
   // Callback to invoke when intentional shake is detected
   final ShakeCallback onShake;
-  
+
   // G-force threshold - higher = less sensitive to minor movements
   final double threshold;
-  
+
   // Minimum number of shakes required within time window
   final int minShakeCount;
-  
+
   // Time window (ms) to count consecutive shakes
   final int shakeWindowMs;
-  
+
   // Cooldown period (ms) after successful detection
   final int cooldownMs;
 
@@ -84,24 +84,30 @@ class ShakeDetector {
     // Check if g-force exceeds threshold (potential shake detected)
     if (gForce > threshold) {
       // Check if this shake is within the time window
-      final timeSinceFirstShake = now.difference(_firstShakeInWindow).inMilliseconds;
+      final timeSinceFirstShake = now
+          .difference(_firstShakeInWindow)
+          .inMilliseconds;
 
       if (timeSinceFirstShake > shakeWindowMs) {
         // Time window expired - reset and start new window
         _firstShakeInWindow = now;
         _shakeCountInWindow = 1;
         _peakGForce = gForce;
-        
+
         if (kDebugMode) {
-          print('📱 Shake 1/$minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})');
+          print(
+            '📱 Shake 1/$minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})',
+          );
         }
       } else {
         // Within time window - increment shake count
         _shakeCountInWindow++;
         _peakGForce = max(_peakGForce, gForce);
-        
+
         if (kDebugMode) {
-          print('📱 Shake $_shakeCountInWindow/$minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})');
+          print(
+            '📱 Shake $_shakeCountInWindow/$minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})',
+          );
         }
 
         // Check if we've reached the minimum shake count
@@ -109,7 +115,7 @@ class ShakeDetector {
           // Intentional shake detected! Trigger callback
           _lastShakeDetection = now;
           _currentTorchState = !_currentTorchState;
-          
+
           // Create event with details
           final event = ShakeEvent(
             timestamp: now,
@@ -117,14 +123,14 @@ class ShakeDetector {
             gForce: _peakGForce,
             shakeCount: _shakeCountInWindow,
           );
-          
+
           _shakeCountInWindow = 0; // Reset for next detection
           _peakGForce = 0.0;
-          
+
           if (kDebugMode) {
             print('✅ INTENTIONAL SHAKE CONFIRMED - Triggering action');
           }
-          
+
           onShake(event);
         }
       }

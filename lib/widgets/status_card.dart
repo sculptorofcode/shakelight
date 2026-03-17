@@ -17,9 +17,7 @@ class StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
@@ -46,10 +44,7 @@ class StatusCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _StatItem(
-                  label: "Shakes",
-                  value: shakeCount.toString(),
-                ),
+                _StatItem(label: "Shakes", value: shakeCount.toString()),
                 _StatItem(
                   label: "Torch",
                   value: torchOn ? "ON" : "OFF",
@@ -69,24 +64,14 @@ class _StatItem extends StatelessWidget {
   final String value;
   final Color? valueColor;
 
-  const _StatItem({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
+  const _StatItem({required this.label, required this.value, this.valueColor});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.grey,
-          ),
-        ),
+        Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
         Text(
           value,
           style: TextStyle(

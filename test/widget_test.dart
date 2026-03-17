@@ -9,13 +9,15 @@ import 'package:shakelight/main.dart';
 
 void main() {
   group('ShakeLight Widget Tests', () {
-    testWidgets('App initializes and displays main UI', (WidgetTester tester) async {
+    testWidgets('App initializes and displays main UI', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(const MyApp());
       await tester.pumpAndSettle();
 
       // Verify AppBar title
       expect(find.text('ShakeLight'), findsWidgets);
-      
+
       // Verify main sections exist
       expect(find.text('Status'), findsOneWidget);
       expect(find.text('Features'), findsOneWidget);
@@ -30,25 +32,29 @@ void main() {
       expect(find.text('Status'), findsOneWidget);
       expect(find.text('Shakes'), findsOneWidget);
       expect(find.text('Torch'), findsOneWidget);
-      
+
       // Verify initial status text
       expect(find.text('Ready'), findsOneWidget);
       expect(find.text('OFF'), findsOneWidget);
     });
 
-    testWidgets('Shake detection toggle switch exists', (WidgetTester tester) async {
+    testWidgets('Shake detection toggle switch exists', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(const MyApp());
       await tester.pumpAndSettle();
 
       // Verify shake detection feature card
       expect(find.text('Shake Detection'), findsOneWidget);
       expect(find.text('Listening for shakes...'), findsOneWidget);
-      
+
       // Verify switch exists
       expect(find.byType(Switch), findsWidgets);
     });
 
-    testWidgets('Torch control toggle switch exists', (WidgetTester tester) async {
+    testWidgets('Torch control toggle switch exists', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(const MyApp());
       await tester.pumpAndSettle();
 
@@ -76,13 +82,13 @@ void main() {
 
       // Verify main scaffold exists
       expect(find.byType(Scaffold), findsOneWidget);
-      
+
       // Verify AppBar exists
       expect(find.byType(AppBar), findsOneWidget);
-      
+
       // Verify card layout
       expect(find.byType(Card), findsWidgets);
-      
+
       // Verify scroll view for large content
       expect(find.byType(SingleChildScrollView), findsOneWidget);
     });
@@ -97,4 +103,3 @@ void main() {
     });
   });
 }
-

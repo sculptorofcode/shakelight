@@ -4,7 +4,7 @@ class ShakeEvent {
   final bool torchOn;
   final double gForce;
   final int shakeCount;
-  
+
   ShakeEvent({
     required this.timestamp,
     required this.torchOn,
@@ -38,12 +38,24 @@ class ShakeEvent {
 
   /// Format date for display
   String get formattedDate {
-    final months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
-                    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     return '${months[timestamp.month - 1]} ${timestamp.day}';
   }
 
   @override
-  String toString() => 
-    'ShakeEvent(time: $formattedTime, torch: ${torchOn ? "ON" : "OFF"}, g-force: ${gForce.toStringAsFixed(2)})';
+  String toString() =>
+      'ShakeEvent(time: $formattedTime, torch: ${torchOn ? "ON" : "OFF"}, g-force: ${gForce.toStringAsFixed(2)})';
 }

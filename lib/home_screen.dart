@@ -33,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    
+
     WidgetsBinding.instance.addObserver(this);
     _loadSettings();
   }
@@ -41,15 +41,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _loadSettings() async {
     final isEnabled = await BackgroundService.isBackgroundOperationEnabled();
     final threshold = await BackgroundService.getThreshold();
-    
+
     // Load saved events
     await _loadEvents();
-    
+
     setState(() {
       _backgroundModeEnabled = isEnabled;
       _shakeThreshold = threshold;
     });
-    
+
     // Only init local detector if background service is disabled
     if (!_backgroundModeEnabled) {
       _initShakeDetector();
@@ -74,7 +74,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _saveEvents() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final eventsJson = jsonEncode(_shakeEvents.map((e) => e.toJson()).toList());
+      final eventsJson = jsonEncode(
+        _shakeEvents.map((e) => e.toJson()).toList(),
+      );
       await prefs.setString('shake_events', eventsJson);
     } catch (e) {
       if (kDebugMode) {
@@ -88,10 +90,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       threshold: _shakeThreshold,
       onShake: (ShakeEvent event) async {
         if (!_shakeDetectionEnabled) return;
-        
+
         _shakeCount++;
         _torchOn = event.torchOn;
-        
+
         // Add event to history
         setState(() {
           _shakeEvents.insert(0, event);
@@ -101,10 +103,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           }
           _status = _torchOn ? "💡 Torch ON" : "💡 Torch OFF";
         });
-        
+
         // Save events to storage
         _saveEvents();
-        
+
         try {
           if (_torchOn) {
             await TorchLight.enableTorch();
@@ -127,14 +129,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     setState(() {
       _shakeThreshold = newThreshold;
     });
-    
+
     // Restart detector with new threshold (only if not using background service)
     if (!_backgroundModeEnabled) {
       _shakeDetector?.stop();
       _initShakeDetector();
     }
-    
-    _showSnackBar('Shake sensitivity updated to ${newThreshold.toStringAsFixed(1)}');
+
+    _showSnackBar(
+      'Shake sensitivity updated to ${newThreshold.toStringAsFixed(1)}',
+    );
   }
 
   Future<void> _toggleBackgroundMode(bool value) async {
@@ -155,10 +159,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 2),
-      ),
+      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
     );
   }
 
@@ -185,10 +186,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("ShakeLight"),
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text("ShakeLight"), elevation: 0),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -202,24 +200,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 torchOn: _torchOn,
               ),
               const SizedBox(height: 24),
-              
+
               // Features Section
               const Text(
                 "Features",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
-              
+
               // Shake Detection Toggle
               FeatureToggleCard(
                 icon: Icons.vibration,
-                iconColor: _shakeDetectionEnabled ? Colors.blueAccent : Colors.grey,
+                iconColor: _shakeDetectionEnabled
+                    ? Colors.blueAccent
+                    : Colors.grey,
                 title: "Shake Detection",
-                subtitle: _shakeDetectionEnabled ? "Listening for shakes..." : "Disabled",
-                subtitleColor: _shakeDetectionEnabled ? Colors.green : Colors.red,
+                subtitle: _shakeDetectionEnabled
+                    ? "Listening for shakes..."
+                    : "Disabled",
+                subtitleColor: _shakeDetectionEnabled
+                    ? Colors.green
+                    : Colors.red,
                 value: _shakeDetectionEnabled,
                 activeColor: Colors.blueAccent,
                 onChanged: (value) {
@@ -238,7 +239,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 },
               ),
               const SizedBox(height: 12),
-              
+
               // Torch Control Toggle
               FeatureToggleCard(
                 icon: Icons.flashlight_on,
@@ -266,30 +267,31 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     : null,
               ),
               const SizedBox(height: 12),
-              
+
               // Background Mode Toggle
               FeatureToggleCard(
                 icon: Icons.stay_current_landscape,
                 iconColor: _backgroundModeEnabled ? Colors.purple : Colors.grey,
                 title: "Background Mode",
-                subtitle: _backgroundModeEnabled ? "Running in background" : "Disabled",
-                subtitleColor: _backgroundModeEnabled ? Colors.purple : Colors.grey,
+                subtitle: _backgroundModeEnabled
+                    ? "Running in background"
+                    : "Disabled",
+                subtitleColor: _backgroundModeEnabled
+                    ? Colors.purple
+                    : Colors.grey,
                 value: _backgroundModeEnabled,
                 activeColor: Colors.purple,
                 onChanged: (value) => _toggleBackgroundMode(value),
               ),
               const SizedBox(height: 24),
-              
+
               // Settings Section
               const Text(
                 "Settings",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
-              
+
               // Shake Sensitivity Slider
               SensitivitySlider(
                 threshold: _shakeThreshold,
@@ -301,7 +303,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 },
               ),
               const SizedBox(height: 24),
-              
+
               // Shake History List
               ShakeHistoryList(
                 events: _shakeEvents,
@@ -311,7 +313,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 },
               ),
               const SizedBox(height: 24),
-              
+
               // Info Section
               InfoSection(
                 appState: _appLifecycleState.toString().split('.').last,

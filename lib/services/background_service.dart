@@ -15,7 +15,7 @@ class ShakeLightTaskHandler extends TaskHandler {
   StreamSubscription<AccelerometerEvent>? _subscription;
   bool _torchOn = false;
   double _threshold = 1.8;
-  
+
   // Improved shake detection state
   final int _minShakeCount = 2;
   final int _shakeWindowMs = 800;
@@ -29,7 +29,7 @@ class ShakeLightTaskHandler extends TaskHandler {
     if (kDebugMode) {
       print('✅ ShakeLight foreground service started');
     }
-    
+
     // Load threshold from preferences
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -39,7 +39,7 @@ class ShakeLightTaskHandler extends TaskHandler {
         print('⚠️ Error loading threshold: $e');
       }
     }
-    
+
     // Start listening to accelerometer with improved detection logic
     _subscription = accelerometerEventStream().listen((event) async {
       await _processAccelerometerEvent(event);
@@ -65,22 +65,28 @@ class ShakeLightTaskHandler extends TaskHandler {
 
     // Check if g-force exceeds threshold
     if (gForce > _threshold) {
-      final timeSinceFirstShake = now.difference(_firstShakeInWindow).inMilliseconds;
+      final timeSinceFirstShake = now
+          .difference(_firstShakeInWindow)
+          .inMilliseconds;
 
       if (timeSinceFirstShake > _shakeWindowMs) {
         // Time window expired - reset and start new window
         _firstShakeInWindow = now;
         _shakeCountInWindow = 1;
-        
+
         if (kDebugMode) {
-          print('📱 Shake 1/$_minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})');
+          print(
+            '📱 Shake 1/$_minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})',
+          );
         }
       } else {
         // Within time window - increment shake count
         _shakeCountInWindow++;
-        
+
         if (kDebugMode) {
-          print('📱 Shake $_shakeCountInWindow/$_minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})');
+          print(
+            '📱 Shake $_shakeCountInWindow/$_minShakeCount detected (g-force: ${gForce.toStringAsFixed(2)})',
+          );
         }
 
         // Check if we've reached the minimum shake count
@@ -88,11 +94,11 @@ class ShakeLightTaskHandler extends TaskHandler {
           // Intentional shake detected! Toggle torch
           _lastShakeDetection = now;
           _shakeCountInWindow = 0;
-          
+
           if (kDebugMode) {
             print('✅ INTENTIONAL SHAKE - Toggling torch');
           }
-          
+
           await _toggleTorch();
         }
       }
@@ -113,7 +119,7 @@ class ShakeLightTaskHandler extends TaskHandler {
           print('💡 Torch OFF (Background Service)');
         }
       }
-      
+
       // Update notification
       FlutterForegroundTask.updateService(
         notificationTitle: 'ShakeLight Active',
@@ -146,7 +152,7 @@ class ShakeLightTaskHandler extends TaskHandler {
       print('✅ ShakeLight foreground service destroyed');
     }
     await _subscription?.cancel();
-    
+
     // Turn off torch when service stops
     if (_torchOn) {
       try {
@@ -185,11 +191,11 @@ class BackgroundService {
           callback: startCallback,
         );
       }
-      
+
       // Save preference
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_shakeDetectionEnabledKey, true);
-      
+
       if (kDebugMode) {
         print('✅ Background operation enabled - Foreground service running');
       }
@@ -205,11 +211,11 @@ class BackgroundService {
     try {
       // Stop foreground service
       await FlutterForegroundTask.stopService();
-      
+
       // Save preference
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_shakeDetectionEnabledKey, false);
-      
+
       if (kDebugMode) {
         print('✅ Background operation disabled - Foreground service stopped');
       }

@@ -22,10 +22,7 @@ class ShakeHistoryList extends StatelessWidget {
           children: [
             const Text(
               "Shake History",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             if (events.isNotEmpty)
               TextButton.icon(
@@ -36,11 +33,8 @@ class ShakeHistoryList extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        
-        if (events.isEmpty)
-          _buildEmptyState()
-        else
-          _buildEventList(),
+
+        if (events.isEmpty) _buildEmptyState() else _buildEventList(),
       ],
     );
   }
@@ -48,34 +42,22 @@ class ShakeHistoryList extends StatelessWidget {
   Widget _buildEmptyState() {
     return Card(
       elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(32.0),
         child: Center(
           child: Column(
             children: [
-              Icon(
-                Icons.history,
-                size: 48,
-                color: Colors.grey[400],
-              ),
+              Icon(Icons.history, size: 48, color: Colors.grey[400]),
               const SizedBox(height: 12),
               Text(
                 'No shake events yet',
-                style: TextStyle(
-                  color: Colors.grey[600],
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Colors.grey[600], fontSize: 14),
               ),
               const SizedBox(height: 4),
               Text(
                 'Shake your device to see events here',
-                style: TextStyle(
-                  color: Colors.grey[500],
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: Colors.grey[500], fontSize: 12),
               ),
             ],
           ),
@@ -87,9 +69,7 @@ class ShakeHistoryList extends StatelessWidget {
   Widget _buildEventList() {
     return Card(
       elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Column(
         children: [
           _buildHeader(),
@@ -116,39 +96,27 @@ class ShakeHistoryList extends StatelessWidget {
             flex: 2,
             child: Text(
               'Time',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 12,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
             ),
           ),
           Expanded(
             flex: 2,
             child: Text(
               'Status',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 12,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
             ),
           ),
           Expanded(
             flex: 2,
             child: Text(
               'G-Force',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 12,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
             ),
           ),
           Expanded(
             child: Text(
               'Shakes',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 12,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
               textAlign: TextAlign.center,
             ),
           ),
@@ -193,10 +161,7 @@ class _EventRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 10,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Row(
         children: [
           Expanded(
@@ -211,13 +176,9 @@ class _EventRow extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  event.torchOn 
-                    ? Icons.flashlight_on 
-                    : Icons.flashlight_off,
+                  event.torchOn ? Icons.flashlight_on : Icons.flashlight_off,
                   size: 14,
-                  color: event.torchOn 
-                    ? Colors.orange 
-                    : Colors.grey,
+                  color: event.torchOn ? Colors.orange : Colors.grey,
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -225,9 +186,7 @@ class _EventRow extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: event.torchOn 
-                      ? Colors.orange 
-                      : Colors.grey,
+                    color: event.torchOn ? Colors.orange : Colors.grey,
                   ),
                 ),
               ],
@@ -237,19 +196,13 @@ class _EventRow extends StatelessWidget {
             flex: 2,
             child: Text(
               event.gForce.toStringAsFixed(2),
-              style: const TextStyle(
-                fontSize: 11,
-                fontFamily: 'monospace',
-              ),
+              style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
             ),
           ),
           Expanded(
             child: Text(
               '${event.shakeCount}',
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
           ),

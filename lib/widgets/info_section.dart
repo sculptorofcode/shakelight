@@ -31,10 +31,7 @@ class InfoSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            "App State: $appState",
-            style: const TextStyle(fontSize: 12),
-          ),
+          Text("App State: $appState", style: const TextStyle(fontSize: 12)),
           const SizedBox(height: 4),
           const Text(
             "Shake your device to toggle the torch",
